@@ -1,14 +1,11 @@
 package de.tobiasarens.aoc26.day01;
 
-import de.tobiasarens.aoc26.common.DayResult;
 import de.tobiasarens.aoc26.common.DayService;
 import de.tobiasarens.aoc26.common.DaySolver;
-import org.springframework.stereotype.Service;
 
 import java.util.stream.Collectors;
 
 @DaySolver(1)
-@Service
 public class Day01Service extends DayService {
 
 
