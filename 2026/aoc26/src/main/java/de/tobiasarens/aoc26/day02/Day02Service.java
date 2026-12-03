@@ -12,9 +12,6 @@ import java.util.stream.Gatherers;
 
 @DaySolver(2)
 public class Day02Service extends DayService {
-
-
-
     @Override
     public Day02Result part1(String input) {
 

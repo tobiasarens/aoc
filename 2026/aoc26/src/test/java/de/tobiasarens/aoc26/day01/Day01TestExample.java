@@ -1,5 +1,6 @@
 package de.tobiasarens.aoc26.day01;
 
+import de.tobiasarens.aoc26.AocController;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -9,18 +10,18 @@ import org.springframework.boot.test.context.SpringBootTest;
 public class Day01TestExample {
 
     @Autowired
-    private Day01Controller controller;
+    private AocController controller;
 
     @Test
     public void TestExample() {
-        var result = controller.solve(TestInput);
+        var result = controller.solve(1, 1, TestInput);
         Assertions.assertEquals(186276, result.result());
     }
 
     @Test
     public void TestPart2() {
 
-        var result = controller.solvePart2(TestInput);
+        var result = controller.solve(1, 2, TestInput);
         Assertions.assertEquals(193050, result.result());
     }
 
