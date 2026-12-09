@@ -25,3 +25,15 @@ unique = unique' []
 countOccurrences :: Eq a => [a] -> [(a, Int)]
 countOccurrences [] = []
 countOccurrences list = sortBy (\x y -> compare (snd x) (snd y)). map (\x -> (x, count x list)) $ unique list
+
+
+flatten :: [[a]] -> [a]
+flatten [] = []
+flatten [[]] = []
+flatten (x:xs) = foldr (:) [] x ++ flatten xs
+
+findAll :: (a -> Bool) -> [a] -> [a]
+findAll _ [] = []
+findAll f (x:xs) 
+    | f x = x : findAll f xs
+    | otherwise = findAll f xs
