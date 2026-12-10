@@ -67,7 +67,7 @@ executable aoc26
     -- other-extensions:
 
     -- Other library packages from which modules are imported.
-    build-depends:    base ^>=4.20, containers
+    build-depends:    base ^>=4.20, containers, linear
 
     -- Directories containing source files.
     hs-source-dirs:   app, src, src/util

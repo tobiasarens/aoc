@@ -1,5 +1,6 @@
 module ListUtil where
-import Data.List (sortBy)
+import Data.List (sortBy, find)
+import Debug.Trace
 
 
 count :: Eq a => a -> [a] -> Int
@@ -22,6 +23,15 @@ unique = unique' []
             | member x seen = unique' seen xs
             | otherwise = unique' (x:seen) xs
 
+
+uniqueOn :: forall a . (a -> a -> Bool) -> [a] -> [a]
+uniqueOn fn = unique' []
+    where
+        unique' seen [] = seen
+        unique' seen (x:xs) = case (find (fn x) seen) of
+            Just _ -> unique' seen xs
+            Nothing -> unique' (x:seen) xs
+
 countOccurrences :: Eq a => [a] -> [(a, Int)]
 countOccurrences [] = []
 countOccurrences list = sortBy (\x y -> compare (snd x) (snd y)). map (\x -> (x, count x list)) $ unique list
@@ -37,3 +47,9 @@ findAll _ [] = []
 findAll f (x:xs) 
     | f x = x : findAll f xs
     | otherwise = findAll f xs
+
+
+traceLength :: [a] -> [a]
+traceLength l = do
+    let !_ = traceShowId $ length l
+    l
