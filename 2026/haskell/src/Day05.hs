@@ -1,11 +1,12 @@
 {-# OPTIONS_GHC -Wno-type-defaults #-}
 module Day05 (part1, part2) where
 import Numeric (showOct)
-import Data.List (sort, sortBy)
+import Data.List (sortBy)
 import Debug.Trace
 import ListUtil (unique, uniqueOn)
 import Control.Monad (replicateM)
 import Data.Char (digitToInt)
+import qualified Data.Set as Set
 
 data Button = Append Int | Mult Int | Divide Int | Replace Int Int | Oct | Bksp deriving (Eq)
 
@@ -22,7 +23,7 @@ part1 :: String -> Int
 part1 _ = sum . traceShowId . map (fst) . traceShowId . sortBy (\a b -> compare (fst a) (fst b)) .getPresses $ part1Permutations buttonsL
 
 part2 :: String -> Int
-part2 = error "Day05 part2 not implemented"
+part2 _ = sum . explore $ buttonsL
 
 
 getPresses :: [[Button]] -> [(Int, [Button])]
@@ -56,7 +57,6 @@ toOct num = read $ showOct num ""
 toDigits :: Int -> [Int]
 toDigits = map digitToInt . show 
 
-
 instance Show Button where
     show (Append x) = "["++show x++"]"
     show (Mult x) = "[*"++show x++"]"
@@ -65,3 +65,18 @@ instance Show Button where
     show (Oct) = "[oct]"
     show (Bksp) = "[bksp]"
     showList cs rest = concatMap show cs ++ "\n" ++ rest
+
+
+data Dfs = DfsData (Set.Set Int) [Int]
+
+explore :: [Button] -> [Int]
+explore btns = ex (DfsData (Set.fromList [0])  [0])
+    where
+        ex :: Dfs ->[Int]
+        ex (DfsData seen []) = Set.toList seen
+        ex (DfsData seen (x:xs)) = ex (DfsData seen' xs')
+            where
+                reached = filter (<=9999) [apply x btn | btn <- btns]
+                new = unique . filter (\r -> not (Set.member r seen)) $ reached
+                seen' = foldr(Set.insert) seen new
+                xs' = xs ++ new
